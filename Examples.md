@@ -23,3 +23,4 @@
 | subseqs | :x:
 | map_sum | :x:
 | left_list | :white_check_mark:
+| sum | :white_check_mark:
