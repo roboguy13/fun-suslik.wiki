@@ -8,7 +8,7 @@
 | car | :question:
 | singleton | :white_check_mark:
 | fold | :x: :eight_pointed_black_star:
-| map | :x: :eight_pointed_black_star:
+| map | :white_check_mark: :eight_pointed_black_star:
 | filter | :white_check_mark:
 | snoc | :white_check_mark:
 | reverse | :x:
