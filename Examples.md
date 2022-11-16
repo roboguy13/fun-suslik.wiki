@@ -22,6 +22,6 @@
 | replicate | :x:
 | fold_map | :x: :eight_pointed_black_star:
 | subseqs | :x:
-| map_sum | :x:
+| map_sum | :white_check_mark:
 | left_list | :white_check_mark:
 | sum | :white_check_mark:
