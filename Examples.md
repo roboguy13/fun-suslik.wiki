@@ -15,7 +15,7 @@
 | append | :x:
 | zip | :x:
 | zipWith | :white_check_mark: :eight_pointed_black_star:
-| maximum | :x:
+| maximum | :white_check_mark:
 | scanr | :x: :eight_pointed_black_star:
 | self_append | :x:
 | take | :x:
