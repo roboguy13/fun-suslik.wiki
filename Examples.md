@@ -14,7 +14,7 @@
 | reverse | :x:
 | append | :x:
 | zip | :x:
-| zipWith | :white_check_mark:
+| zipWith | :white_check_mark: :eight_pointed_black_star:
 | maximum | :x:
 | scanr | :x: :eight_pointed_black_star:
 | self_append | :x:
