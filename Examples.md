@@ -7,7 +7,7 @@
 | cons | :white_check_mark:
 | car | :question:
 | singleton | :white_check_mark:
-| fold | :x: :eight_pointed_black_star:
+| fold | :white_check_mark: :eight_pointed_black_star:
 | map | :white_check_mark: :eight_pointed_black_star:
 | filter | :white_check_mark:
 | snoc | :white_check_mark:
