@@ -31,7 +31,7 @@
 - `let` binding: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-maximum)
 - `if-then-else`: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-maximum)
 - Guards: [`filter`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-filter)
-- `Ptr` types and `addr`: [`fold`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-fold)
+- `Ptr` types and `addr`: [`fold`](https://github.com/roboguy13/fun-suslik/wiki/Examples#--fold)
 - `instantiate`: [`map_sum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-map_sum)
 
 # Type definitions and layout definitions
@@ -149,7 +149,7 @@ predicate singleton_list(int n, loc x) {
 }
 ```
 
-##  ✅ ✴️ `fold`
+## ✅ ✴️ `fold`
 
 *fun-SuSLik implementation*
 
@@ -187,7 +187,7 @@ predicate fold_sll(int init, loc x, loc ret){
 }
 ```
 
-## ✅ ✴️  `map`
+## ✅ ✴️ `map`
 
 *fun-SuSLik implementation*
 
@@ -223,7 +223,7 @@ predicate sll_map(loc x, loc y) {
 }
 ```
 
-## ✅  `filter`
+## ✅ `filter`
 
 *fun-SuSLik implementation*
 
@@ -265,7 +265,7 @@ predicate filter_base2(loc x, loc y){
 }
 ```
 
-## ✅  `snoc`
+## ✅ `snoc`
 
 *fun-SuSLik implementation*
 
@@ -289,7 +289,7 @@ predicate snoc__rw_Sll__ro_Sll__Int(loc __p_x0, int __p_1, loc __r_x) {
 }
 ```
 
-## ❌  `reverse`
+## ❌ `reverse`
 
 *fun-SuSLik implementation*
 
@@ -334,7 +334,7 @@ predicate tail(loc x, int v, loc ret){
 }
 ```
 
-## ✅ ❓  `append`
+## ✅ ❓ `append`
 
 *fun-SuSLik implementation*
 
@@ -373,7 +373,7 @@ predicate append(loc x1, loc x2, loc ret){
 }
 ```
 
-## ❌  `zip`
+## ❌ `zip`
 
 *fun-SuSLik implementation*
 
@@ -400,7 +400,7 @@ predicate zip__rw_ZippedLayout__ro_Sll__ro_Sll(loc __p_x0, loc __p_x1, loc __r_x
 }
 ```
 
-## ✅  ✴️  `zipWith`
+## ✅ ✴️ `zipWith`
 
 *fun-SuSLik implementation*
 
@@ -447,7 +447,7 @@ predicate zip_withf(loc x, loc y, loc r) {
 }
 ```
 
-# ✅  `maximum`
+## ✅ `maximum`
 
 *fun-SuSLik implementation*
 
@@ -490,7 +490,7 @@ predicate maximum(loc x, int ret) {
 }
 ```
 
-## ❌  ✴️  `scanr`
+## ❌ ✴️ `scanr`
 
 *fun-SuSLik implementation*
 
@@ -535,7 +535,7 @@ predicate scanr_sum(int init, int tmp, loc x, loc ret){
 }
 ```
 
-## ❌  `self_append`
+## ❌ `self_append`
 
 *fun-SuSLik implementation*
 
@@ -555,7 +555,7 @@ predicate selfAppend__rw_Sll__ro_Sll(loc __p_x0, loc __r_x) {
 }
 ```
 
-## ❌  `take`
+## ❌ `take`
 
 *fun-SuSLik implementation*
 
@@ -605,7 +605,7 @@ predicate take_helper(loc x, loc helper, int ret){
 }
 ```
 
-## ❌  `replicate`
+## ❌ `replicate`
 
 *fun-SuSLik implementation*
 
@@ -642,7 +642,7 @@ predicate replicate_helper(int n, loc helper, loc ret){
 }
 ```
 
-## ❌  ✴️  `fold_map`
+## ❌ ✴️ `fold_map`
 
 *fun-SuSLik implementation*
 
@@ -670,11 +670,11 @@ predicate foldMap__Int__Int__rw_Sll(int __p_0, loc __p_x1, int __r) {
 }
 ```
 
-## ❌  `subseqs`
+## ❌ `subseqs`
 
 Currently unimplemented. A good implementation will require higher-order functions, which are currently unimplemented in the translation.
 
-## ✅  `map_sum`
+## ✅ `map_sum`
 
 *fun-SuSLik implementation*
 
@@ -713,7 +713,7 @@ predicate map_sum(loc x, loc y) {
 }
 ```
 
-## ✅  `left_list`
+## ✅ `left_list`
 
 *fun-SuSLik implementation*
 
@@ -749,7 +749,7 @@ predicate left_tree(loc x, loc y){
 }
 ```
 
-## ✅  `sum`
+## ✅ `sum`
 
 *fun-SuSLik implementation*
 
