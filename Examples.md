@@ -29,8 +29,8 @@
 # Working examples demonstrating various language features
 
 - Boolean guards: [`filter`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-filter)
-- `Ptr` types and `addr`: (`fold`)[https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-eight_pointed_black_star-fold]
-- `let` binding: (`maximum`)[https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-maximum]
+- `Ptr` types and `addr`: [`fold`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-eight_pointed_black_star-fold)
+- `let` binding: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-maximum)
 
 # Type definitions and layout definitions
 
