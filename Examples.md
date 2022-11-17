@@ -73,7 +73,7 @@ ZippedLayout (ZCons fst snd rest) :=
 
 # Example Translation Details
 
-## :white_check_mark: `cons`
+## ✅ `cons`
 
 *fun-SuSLik implementation*
 
