@@ -32,6 +32,7 @@
 data List := Nil | Cons Int List;
 data Tree := Leaf | Node Int Tree Tree;
 data ListOfLists := LNil | LCons List ListOfLists;
+data Zipped := ZNil | ZCons Int Int Zipped;
 
 Sll : List >-> layout[x];
 Sll (Nil) := emp;
@@ -51,6 +52,14 @@ ListOfListsLayout (LNil) := emp;
 ListOfListsLayout (LCons head tail) :=
   x :-> head, (x+1) :-> tail, ListOfListsLayout tail,
   Sll head;
+
+ZippedLayout : Zipped >-> layout[x];
+ZippedLayout (ZNil) := emp;
+ZippedLayout (ZCons fst snd rest) :=
+  x :-> fst,
+  (x+1) :-> snd,
+  (x+2) :-> rest,
+  ZippedLayout rest;
 ```
 
 # Example Translation Details
@@ -296,6 +305,29 @@ predicate tail(loc x, int v, loc ret){
 }
 ```
 
+## :x: `zip`
+
+*fun-SuSLik implementation*
+
+```
+%generate zip [Sll[readonly], Sll[readonly]] ZippedLayout
+
+zip : List -> Zipped;
+zip (Nil) ys := ZNil;
+zip xs (Nil) := ZNil;
+zip (Cons x xs) (Cons y ys) := ZCons x y (zip xs ys);
+```
+
+*Generated SuSLik*
+
+```
+predicate zip__rw_ZippedLayout__ro_Sll__ro_Sll(loc __p_x0, loc __p_x1, loc __r_x) {
+| (__p_x0 == 0) => { __r_x == 0 ; emp }
+| (__p_x1 == 0) => { __r_x == 0 ; emp }
+| ((not (__p_x0 == 0)) && (not (__p_x1 == 0))) => { __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] ** __p_x1 :-> y ** (__p_x1+1) :-> ys ** [__p_x1,2] ** zip__rw_ZippedLayout__ro_Sll__ro_Sll(xs, ys, __p_x2) ** __r_x :-> x ** (__r_x+1) :-> y ** (__r_x+2) :-> __p_x2 ** [__r_x,3] }
+}
+```
+
 ## :white_check_mark: :eight_pointed_black_star: `zipWith`
 
 *fun-SuSLik implementation*
@@ -338,5 +370,266 @@ predicate zip_withf(loc x, loc y, loc r) {
     [y, 2] ** y :-> b ** (y+1) :-> nxtY **
     [r, 2] ** func f(x, y, r) ** (r+1) :-> nxtR ** zip_withf(nxtX, nxtY, nxtR)
   }
+}
+```
+
+# :white_check_mark: `maximum`
+
+*fun-SuSLik implementation*
+
+```
+%generate maximum [Sll[readonly]] Int
+
+maximum : List -> Int;
+maximum (Nil) := 0;
+maximum (Cons x xs) :=
+  let i := maximum xs
+  in
+  if i < x
+    then x
+    else i;
+```
+
+*Generated SuSLik*
+
+```
+predicate maximum__Int__ro_Sll(loc __p_x0, int __r) {
+| (__p_x0 == 0) => { __r == 0 ; emp }
+| (not (__p_x0 == 0)) => { i == __p_1 && __r == ((i < x) ? x : i) && __temp_0 == __p_1 ; __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] ** maximum__Int__ro_Sll(xs, __temp_0) }
+}
+```
+
+*Reference SuSLik*
+
+```
+predicate maximum(loc x, int ret) {
+| x == null => {ret == -1; emp}
+| not (x == null) => {
+    ret == (ret0 <= v ? v : ret0);
+    [x, 2] ** x :-> v ** x + 1 :-> xnxt **
+    maximum(xnxt, ret0)
+}
+}
+```
+
+## :x: `self_append`
+
+*fun-SuSLik implementation*
+
+```
+%generate selfAppend[Sll[readonly]] Sll
+
+selfAppend : List -> List;
+selfAppend xs :=
+  instantiate [Sll[readonly], Sll[readonly]] Sll append xs xs;
+```
+
+*Generated SuSLik*
+
+```
+predicate selfAppend__rw_Sll__ro_Sll(loc __p_x0, loc __r_x) {
+| true => { func append__rw_Sll__ro_Sll__ro_Sll(__p_x0, __p_x0, __r_x) }
+}
+```
+
+## :x: `take`
+
+*fun-SuSLik implementation*
+
+```
+%generate take [Int, Sll[readonly]] Sll
+
+take : Int -> List -> List;
+take i (Nil) := Nil;
+take i (Cons head tail)
+  | i == 0 := Nil;
+  | not (i == 0) := Cons head (take (i - 1) tail);
+```
+
+*Generated SuSLik*
+
+```
+predicate take__rw_Sll__Int__ro_Sll(int __p_0, loc __p_x1, loc __r_x) {
+| (__p_x1 == 0) => { __r_x == 0 ; emp }
+| ((not (__p_x1 == 0)) && (__p_0 == 0)) => { __r_x == 0 ; ro_Sll(__p_x1) }
+| ((not (__p_x1 == 0)) && (not (__p_0 == 0))) => { __p_x1 :-> head ** (__p_x1+1) :-> tail ** [__p_x1,2] ** take__rw_Sll__Int__ro_Sll((__p_0 - 1), tail, __p_x2) ** __r_x :-> head ** (__r_x+1) :-> __p_x2 ** [__r_x,2] }
+}
+```
+
+*Reference SuSLik (note: this might need some changes)*
+
+```
+predicate take(loc x, int n, int ret){
+| true => {
+    temploc t ** func number(n, t) ** func take_helper(x, t, ret)
+}
+}
+
+
+predicate take_helper(loc x, loc helper, int ret){
+| x == 0 => { ret == 0; sll_c(helper)}
+| not (x == 0) && helper == 0 => { ret == v;
+    [x, 2] ** x :-> v ** x + 1 :-> xnxt ** sll_c(xnxt)
+}
+| not (x == 0) && not (helper == 0) => {
+    [x, 2] ** x :-> v ** x + 1 :-> xnxt ** 
+    [helper, 2] ** helper :-> vv ** helper + 1 :-> helpernxt **
+    take_helper(xnxt, helpernxt, ret)
+}
+}
+```
+
+## :x: `replicate`
+
+*fun-SuSLik implementation*
+
+```
+%generate replicate [Int, Int] Sll
+
+replicate : Int -> Int -> List;
+replicate n i
+  | n == 0 := Nil;
+  | not (n == 0) := Cons i (replicate (n - 1) i);
+```
+
+*Generated SuSLik*
+
+```
+predicate replicate__rw_Sll__Int__Int(int __p_0, int __p_1, loc __r_x) {
+| (__p_0 == 0) => { __r_x == 0 ; emp }
+| (not (__p_0 == 0)) => { replicate__rw_Sll__Int__Int((__p_0 - 1), __p_1, __p_x2) ** __r_x :-> __p_1 ** (__r_x+1) :-> __p_x2 ** [__r_x,2] }
+}
+```
+
+*Reference SuSLik (note: this uses a unary encoding for numbers)*
+
+```
+predicate replicate_helper(int n, loc helper, loc ret){
+| helper == 0 => {ret == 0 ; emp}
+| not (helper == 0) => {
+    [helper, 2] ** helper :-> vv ** helper + 1 :-> helpernxt ** [ret, 2] ** ret :-> n ** ret + 1 :-> retnxt ** replicate_helper(n, helpernxt, retnxt)
+}
+}
+```
+
+## :x: :eight_pointed_black_star: `fold_map`
+
+*fun-SuSLik implementation*
+
+```
+%generate foldMap[Int, Sll[mutable]] Int
+
+foldMap : Int -> List -> Int;
+foldMap z (Nil) := z;
+foldMap z (Cons x xs) := instantiate [Int, Sll[mutable]] Int fold_List z (instantiate [Sll[readonly]] Sll map (lower Sll[readonly] (Cons x xs)));
+```
+
+*Generated SuSLik*
+
+```
+predicate foldMap__Int__Int__rw_Sll(int __p_0, loc __p_x1, int __r) {
+| (__p_x1 == 0) => { __r == __p_0 ; emp }
+| (not (__p_x1 == 0)) => { __p_x1 :-> x ** (__p_x1+1) :-> xs ** [__p_x1,2] ** func fold_List__Int__Int__rw_Sll(__p_0, __p_x2, __r) ** func map__rw_Sll__ro_Sll(__p_x2, __p_x2) ** __p_x2 :-> x ** (__p_x2+1) :-> xs ** [__p_x2,2] ** temploc __p_x2 }
+}
+```
+
+## :x: `subseqs`
+
+Currently unimplemented. A good implementation will require higher-order functions, which are currently unimplemented in the translation.
+
+## :white_check_mark: `map_sum`
+
+*fun-SuSLik implementation*
+
+```
+%generate map_sum [ListOfListsLayout[readonly]] Sll
+
+map_sum : ListOfLists -> List;
+map_sum (LNil) := Nil;
+map_sum (LCons xs xss) := Cons (instantiate [Sll[readonly]] Int sum xs) (map_sum xss);
+```
+
+*Generated SuSLik*
+
+```
+predicate map_sum__rw_Sll__ro_ListOfListsLayout(loc __p_x0, loc __r_x) {
+| (__p_x0 == 0) => { __r_x == 0 ; emp }
+| (not (__p_x0 == 0)) => { __r_x == __p_1 ; __p_x0 :-> xs ** (__p_x0+1) :-> xss ** ro_Sll(xs) ** [__p_x0,2] ** func sum__Int__ro_Sll(xs, __p_1) ** map_sum__rw_Sll__ro_ListOfListsLayout(xss, __p_x4) ** (__r_x+1) :-> __p_x4 ** [__r_x,2] }
+}
+```
+
+*Reference SuSLik*
+
+```
+predicate map_sum(loc x, loc y) {
+|  x == 0        => { y == 0 ; emp }
+|  not (x == 0)  => { [x, 2] ** x :-> h ** (x + 1) :-> xnxt ** sll_c(h) ** [y, 2] ** func sum(x, y) ** (y + 1) :-> ynxt ** map_sum(xnxt, ynxt) }
+}
+```
+
+## :white_check_mark: `left_list`
+
+*fun-SuSLik implementation*
+
+```
+%generate leftList [TreeLayout[readonly]] Sll
+
+leftList : Tree -> List;
+leftList (Leaf) := Nil;
+leftList (Node a b c) := Cons a (leftList b);
+```
+
+*Generated SuSLik*
+
+```
+predicate leftList__rw_Sll__ro_TreeLayout(loc __p_x0, loc __r_x) {
+| (__p_x0 == 0) => { __r_x == 0 ; emp }
+| (not (__p_x0 == 0)) => {
+   __p_x0 :-> a ** (__p_x0+1) :-> b ** (__p_x0+2) :-> c ** [__p_x0,3] **
+   leftList__rw_Sll__ro_TreeLayout(b, __p_x1) **
+   __r_x :-> a ** (__r_x+1) :-> __p_x1 ** [__r_x,2] }
+}
+```
+
+*Reference SuSLik*
+
+```
+predicate left_tree(loc x, loc y){
+|  x == 0        => { emp }
+|  not (x == 0)  => {
+    [x, 3] ** x :=> v ** x + 1 :=> l ** x + 2 :=> r ** tree_c(r) **
+    [y, 2] ** y :-> v ** y + 1 :-> ynxt ** left_tree(l, ynxt)
+}
+}
+```
+
+## :white_check_mark: `sum`
+
+*fun-SuSLik implementation*
+
+```
+%generate sum [Sll[readonly]] Int
+
+sum : List -> Int;
+sum (Nil) := 0;
+sum (Cons head tail) := head + (sum tail);
+```
+
+*Generated SuSLik*
+
+```
+predicate sum__Int__ro_Sll(loc __p_x0, int __r) {
+| (__p_x0 == 0) => { __r == 0 ; emp }
+| (not (__p_x0 == 0)) => { __r == (head + __p_1) && __temp_0 == __p_1 ; __p_x0 :-> head ** (__p_x0+1) :-> tail ** [__p_x0,2] ** sum__Int__ro_Sll(tail, __temp_0) }
+}
+```
+
+*Reference SuSLik*
+
+```
+predicate sum(loc l, int output){
+| l == null => {output == 0; emp}
+| l != null => {output == output1 + v; [l, 2] ** l :-> v ** l + 1 :-> lnxt ** sum(lnxt,
+output1)}
 }
 ```
