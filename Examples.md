@@ -31,7 +31,7 @@
 - `let` binding: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-maximum)
 - `if-then-else`: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-maximum)
 - Guards: [`filter`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-filter)
-- `Ptr` types and `addr`: [`fold`](https://github.com/roboguy13/fun-suslik/wiki/Examples#--fold)
+- `Ptr` types and `addr`: [`fold`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-%EF%B8%8F-fold)
 - `instantiate`: [`map_sum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-map_sum)
 
 # Type definitions and layout definitions
