@@ -374,7 +374,9 @@ predicate zipWith__rw_Sll__ro_Sll__ro_Sll(loc __p_x0, loc __p_x1, loc __r_x) {
 | ((__p_x0 == 0) && (not (__p_x1 == 0))) => { __r_x == 0 ; ro_Sll(__p_x1) }
 | ((__p_x1 == 0) && (not (__p_x0 == 0))) => { __r_x == 0 ; ro_Sll(__p_x0) }
 | ((not (__p_x0 == 0)) && (not (__p_x1 == 0))) => {
-   __r_x == __p_2 ; __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] **
+   __r_x == __p_2
+     ;
+   __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] **
    __p_x1 :-> y ** (__p_x1+1) :-> ys ** [__p_x1,2] **
    func f__Int__Int__Int(x, y, __p_2) **
    zipWith__rw_Sll__ro_Sll__ro_Sll(xs, ys, __p_x5) **
