@@ -350,7 +350,7 @@ append (Cons x xs) ys := instantiate [Ptr Int, Sll[mutable]] Sll cons (addr x) (
 
 ```
 predicate append__rw_Sll__ro_Sll__ro_Sll(loc __p_x0, loc __p_x1, loc __r_x) {
-| (__p_x0 == 0) => { emp }
+| (__p_x0 == 0) => { func Sll__copy(__p_x1, __r_x) }
 | (not (__p_x0 == 0)) => {
      __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] **
      func cons__rw_Sll__Ptr_Int__rw_Sll(__p_x0, __p_x2, __r_x) **
