@@ -99,7 +99,8 @@ car (Cons x xs) := x;
 ```
 predicate car__Int__ro_Sll(loc __p_x0, int __r) {
 | (__p_x0 == 0) => { __r == 0 ; emp }
-| (not (__p_x0 == 0)) => { __r == x ; __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] }
+| (not (__p_x0 == 0)) => {
+    __r == x ; __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] }
 }
 ```
 
@@ -147,7 +148,11 @@ fold_List z (Cons x xs) := instantiate [Ptr Int, Ptr Int] (Ptr Int) f (addr x) (
 ```
 predicate fold_List__Ptr_Int__Int__ro_Sll(int __p_0, loc __p_x1, loc __r) {
 | (__p_x1 == 0) => { __r :-> __p_0 }
-| (not (__p_x1 == 0)) => { __p_x1 :-> x ** (__p_x1+1) :-> xs ** [__p_x1,2] ** func f__Ptr_Int__Ptr_Int__Ptr_Int(__p_x1, __p_2, __r) ** fold_List__Ptr_Int__Int__ro_Sll(__p_0, xs, __p_2) ** temploc __p_2 }
+| (not (__p_x1 == 0)) => {
+  __p_x1 :-> x ** (__p_x1+1) :-> xs ** [__p_x1,2] **
+  func f__Ptr_Int__Ptr_Int__Ptr_Int(__p_x1, __p_2, __r) **
+  fold_List__Ptr_Int__Int__ro_Sll(__p_0, xs, __p_2)
+  ** temploc __p_2 }
 }
 ```
 
