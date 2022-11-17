@@ -30,7 +30,7 @@
 
 - `let` binding: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-maximum)
 - `if-then-else`: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-maximum)
-- Boolean guards: [`filter`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-filter)
+- Guards: [`filter`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-filter)
 - `Ptr` types and `addr`: [`fold`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-eight_pointed_black_star-fold)
 - `instantiate`: [`map_sum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-map_sum)
 
