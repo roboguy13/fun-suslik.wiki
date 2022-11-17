@@ -50,7 +50,8 @@ TreeLayout (Node payload left right) :=
 ListOfListsLayout : ListOfLists >-> layout[x];
 ListOfListsLayout (LNil) := emp;
 ListOfListsLayout (LCons head tail) :=
-  x :-> head, (x+1) :-> tail, ListOfListsLayout tail,
+  x :-> head, (x+1) :-> tail,
+  ListOfListsLayout tail,
   Sll head;
 
 ZippedLayout : Zipped >-> layout[x];
