@@ -171,7 +171,9 @@ predicate fold_List__Ptr_Int__Int__ro_Sll(int __p_0, loc __p_x1, loc __r) {
 predicate fold_sll(int init, loc x, loc ret){
 |  x == 0 => { func sll_copy(init, ret)}
 |  not (x == 0) => {
-    [x, 2] ** x :-> v ** (x + 1) :-> xnxt ** temploc t ** func f(x, t, ret) ** fold_sll(init, xnxt, t)
+    [x, 2] ** x :-> v ** (x + 1) :-> xnxt ** temploc t **
+    func f(x, t, ret) **
+    fold_sll(init, xnxt, t)
 }
 }
 ```
@@ -205,7 +207,10 @@ predicate map__rw_Sll__ro_Sll(loc __p_x0, loc __r_x) {
 ```
 predicate sll_map(loc x, loc y) {
 |  x == 0        => { y == 0 ; emp}
-|  not (x == 0)  => { [x, 2] ** x :-> h ** (x + 1) :-> xnxt ** [y, 2] ** func f(x, y) ** (y + 1) :-> ynxt ** sll_map(xnxt, ynxt) }
+|  not (x == 0)  => {
+     [x, 2] ** x :-> h ** (x + 1) :-> xnxt ** [y, 2] **
+     func f(x, y) ** (y + 1) :-> ynxt **
+     sll_map(xnxt, ynxt) }
 }
 ```
 
@@ -228,8 +233,13 @@ filterLt9 (Cons head tail)
 ```
 predicate filterLt9__rw_Sll__ro_Sll(loc __p_x0, loc __r_x) {
 | (__p_x0 == 0) => { __r_x == 0 ; emp }
-| ((not (__p_x0 == 0)) && (head < 9)) => { __p_x0 :-> head ** (__p_x0+1) :-> tail ** [__p_x0,2] ** filterLt9__rw_Sll__ro_Sll(tail, __r_x) }
-| ((not (__p_x0 == 0)) && (not (head < 9))) => { __p_x0 :-> head ** (__p_x0+1) :-> tail ** [__p_x0,2] ** filterLt9__rw_Sll__ro_Sll(tail, __p_x3) ** __r_x :-> head ** (__r_x+1) :-> __p_x3 ** [__r_x,2] }
+| ((not (__p_x0 == 0)) && (head < 9)) => {
+    __p_x0 :-> head ** (__p_x0+1) :-> tail ** [__p_x0,2] **
+    filterLt9__rw_Sll__ro_Sll(tail, __r_x) }
+| ((not (__p_x0 == 0)) && (not (head < 9))) => {
+    __p_x0 :-> head ** (__p_x0+1) :-> tail ** [__p_x0,2] **
+    filterLt9__rw_Sll__ro_Sll(tail, __p_x3) **
+    __r_x :-> head ** (__r_x+1) :-> __p_x3 ** [__r_x,2] }
 }
 ```
 
@@ -239,7 +249,10 @@ predicate filterLt9__rw_Sll__ro_Sll(loc __p_x0, loc __r_x) {
 predicate filter_base2(loc x, loc y){
 | y == 0 => {x == 0 ; emp}
 | (not (y == 0)) && (vy < 9)   => { [y,2] ** y :-> vy ** (y + 1) :-> ynxt ** filter_base2(x, ynxt)}
-| (not (y == 0)) && (not (vy < 9))   => { [y,2] ** y :-> vy ** (y + 1) :-> ynxt ** [x, 2] ** x :-> vy ** (x + 1) :-> xnxt ** filter_base2(xnxt, ynxt)}
+| (not (y == 0)) && (not (vy < 9))   => {
+     [y, 2] ** y :-> vy ** (y + 1) :-> ynxt **
+     [x, 2] ** x :-> vy ** (x + 1) :-> xnxt **
+     filter_base2(xnxt, ynxt)}
 }
 ```
 
@@ -260,7 +273,10 @@ snoc (Cons x xs) i := Cons x (snoc xs i);
 ```
 predicate snoc__rw_Sll__ro_Sll__Int(loc __p_x0, int __p_1, loc __r_x) {
 | (__p_x0 == 0) => { __r_x :-> __p_1 ** (__r_x+1) :-> 0 ** [__r_x,2] }
-| (not (__p_x0 == 0)) => { __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] ** snoc__rw_Sll__ro_Sll__Int(xs, __p_1, __p_x3) ** __r_x :-> x ** (__r_x+1) :-> __p_x3 ** [__r_x,2] }
+| (not (__p_x0 == 0)) => {
+    __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] **
+    snoc__rw_Sll__ro_Sll__Int(xs, __p_1, __p_x3) **
+    __r_x :-> x ** (__r_x+1) :-> __p_x3 ** [__r_x,2] }
 }
 ```
 
@@ -281,7 +297,11 @@ reverse (Cons x xs) := instantiate [Sll[mutable], Int] Sll snoc (reverse xs) x;
 ```
 predicate reverse__rw_Sll__ro_Sll(loc __p_x0, loc __r_x) {
 | (__p_x0 == 0) => { __r_x == 0 ; emp }
-| (not (__p_x0 == 0)) => { __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] ** func snoc__rw_Sll__rw_Sll__Int(__p_x1, x, __r_x) ** reverse__rw_Sll__ro_Sll(xs, __p_x1) ** temploc __p_x1 }
+| (not (__p_x0 == 0)) => {
+    __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] **
+    func snoc__rw_Sll__rw_Sll__Int(__p_x1, x, __r_x) **
+    reverse__rw_Sll__ro_Sll(xs, __p_x1) **
+    temploc __p_x1 }
 }
 ```
 
@@ -324,7 +344,11 @@ zip (Cons x xs) (Cons y ys) := ZCons x y (zip xs ys);
 predicate zip__rw_ZippedLayout__ro_Sll__ro_Sll(loc __p_x0, loc __p_x1, loc __r_x) {
 | (__p_x0 == 0) => { __r_x == 0 ; emp }
 | (__p_x1 == 0) => { __r_x == 0 ; emp }
-| ((not (__p_x0 == 0)) && (not (__p_x1 == 0))) => { __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] ** __p_x1 :-> y ** (__p_x1+1) :-> ys ** [__p_x1,2] ** zip__rw_ZippedLayout__ro_Sll__ro_Sll(xs, ys, __p_x2) ** __r_x :-> x ** (__r_x+1) :-> y ** (__r_x+2) :-> __p_x2 ** [__r_x,3] }
+| ((not (__p_x0 == 0)) && (not (__p_x1 == 0))) => {
+     __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] **
+     __p_x1 :-> y ** (__p_x1+1) :-> ys ** [__p_x1,2] **
+     zip__rw_ZippedLayout__ro_Sll__ro_Sll(xs, ys, __p_x2) **
+     __r_x :-> x ** (__r_x+1) :-> y ** (__r_x+2) :-> __p_x2 ** [__r_x,3] }
 }
 ```
 
@@ -395,7 +419,11 @@ maximum (Cons x xs) :=
 ```
 predicate maximum__Int__ro_Sll(loc __p_x0, int __r) {
 | (__p_x0 == 0) => { __r == 0 ; emp }
-| (not (__p_x0 == 0)) => { i == __p_1 && __r == ((i < x) ? x : i) && __temp_0 == __p_1 ; __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] ** maximum__Int__ro_Sll(xs, __temp_0) }
+| (not (__p_x0 == 0)) => {
+      i == __p_1 && __r == ((i < x) ? x : i) && __temp_0 == __p_1
+        ;
+      __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] **
+      maximum__Int__ro_Sll(xs, __temp_0) }
 }
 ```
 
@@ -452,7 +480,10 @@ take i (Cons head tail)
 predicate take__rw_Sll__Int__ro_Sll(int __p_0, loc __p_x1, loc __r_x) {
 | (__p_x1 == 0) => { __r_x == 0 ; emp }
 | ((not (__p_x1 == 0)) && (__p_0 == 0)) => { __r_x == 0 ; ro_Sll(__p_x1) }
-| ((not (__p_x1 == 0)) && (not (__p_0 == 0))) => { __p_x1 :-> head ** (__p_x1+1) :-> tail ** [__p_x1,2] ** take__rw_Sll__Int__ro_Sll((__p_0 - 1), tail, __p_x2) ** __r_x :-> head ** (__r_x+1) :-> __p_x2 ** [__r_x,2] }
+| ((not (__p_x1 == 0)) && (not (__p_0 == 0))) => {
+     __p_x1 :-> head ** (__p_x1+1) :-> tail ** [__p_x1,2] **
+     take__rw_Sll__Int__ro_Sll((__p_0 - 1), tail, __p_x2) **
+     __r_x :-> head ** (__r_x+1) :-> __p_x2 ** [__r_x,2] }
 }
 ```
 
@@ -497,7 +528,9 @@ replicate n i
 ```
 predicate replicate__rw_Sll__Int__Int(int __p_0, int __p_1, loc __r_x) {
 | (__p_0 == 0) => { __r_x == 0 ; emp }
-| (not (__p_0 == 0)) => { replicate__rw_Sll__Int__Int((__p_0 - 1), __p_1, __p_x2) ** __r_x :-> __p_1 ** (__r_x+1) :-> __p_x2 ** [__r_x,2] }
+| (not (__p_0 == 0)) => {
+    replicate__rw_Sll__Int__Int((__p_0 - 1), __p_1, __p_x2) **
+    __r_x :-> __p_1 ** (__r_x+1) :-> __p_x2 ** [__r_x,2] }
 }
 ```
 
@@ -507,7 +540,9 @@ predicate replicate__rw_Sll__Int__Int(int __p_0, int __p_1, loc __r_x) {
 predicate replicate_helper(int n, loc helper, loc ret){
 | helper == 0 => {ret == 0 ; emp}
 | not (helper == 0) => {
-    [helper, 2] ** helper :-> vv ** helper + 1 :-> helpernxt ** [ret, 2] ** ret :-> n ** ret + 1 :-> retnxt ** replicate_helper(n, helpernxt, retnxt)
+    [helper, 2] ** helper :-> vv ** helper + 1 :-> helpernxt **
+    [ret, 2] ** ret :-> n ** ret + 1 :-> retnxt **
+    replicate_helper(n, helpernxt, retnxt)
 }
 }
 ```
@@ -529,7 +564,11 @@ foldMap z (Cons x xs) := instantiate [Int, Sll[mutable]] Int fold_List z (instan
 ```
 predicate foldMap__Int__Int__rw_Sll(int __p_0, loc __p_x1, int __r) {
 | (__p_x1 == 0) => { __r == __p_0 ; emp }
-| (not (__p_x1 == 0)) => { __p_x1 :-> x ** (__p_x1+1) :-> xs ** [__p_x1,2] ** func fold_List__Int__Int__rw_Sll(__p_0, __p_x2, __r) ** func map__rw_Sll__ro_Sll(__p_x2, __p_x2) ** __p_x2 :-> x ** (__p_x2+1) :-> xs ** [__p_x2,2] ** temploc __p_x2 }
+| (not (__p_x1 == 0)) => {
+     __p_x1 :-> x ** (__p_x1+1) :-> xs ** [__p_x1,2] **
+     func fold_List__Int__Int__rw_Sll(__p_0, __p_x2, __r) **
+     func map__rw_Sll__ro_Sll(__p_x2, __p_x2) **
+     __p_x2 :-> x ** (__p_x2+1) :-> xs ** [__p_x2,2] ** temploc __p_x2 }
 }
 ```
 
@@ -554,7 +593,13 @@ map_sum (LCons xs xss) := Cons (instantiate [Sll[readonly]] Int sum xs) (map_sum
 ```
 predicate map_sum__rw_Sll__ro_ListOfListsLayout(loc __p_x0, loc __r_x) {
 | (__p_x0 == 0) => { __r_x == 0 ; emp }
-| (not (__p_x0 == 0)) => { __r_x == __p_1 ; __p_x0 :-> xs ** (__p_x0+1) :-> xss ** ro_Sll(xs) ** [__p_x0,2] ** func sum__Int__ro_Sll(xs, __p_1) ** map_sum__rw_Sll__ro_ListOfListsLayout(xss, __p_x4) ** (__r_x+1) :-> __p_x4 ** [__r_x,2] }
+| (not (__p_x0 == 0)) => {
+     __r_x == __p_1
+       ;
+     __p_x0 :-> xs ** (__p_x0+1) :-> xss ** ro_Sll(xs) ** [__p_x0,2] **
+     func sum__Int__ro_Sll(xs, __p_1) **
+     map_sum__rw_Sll__ro_ListOfListsLayout(xss, __p_x4) **
+     (__r_x+1) :-> __p_x4 ** [__r_x,2] }
 }
 ```
 
@@ -563,7 +608,10 @@ predicate map_sum__rw_Sll__ro_ListOfListsLayout(loc __p_x0, loc __r_x) {
 ```
 predicate map_sum(loc x, loc y) {
 |  x == 0        => { y == 0 ; emp }
-|  not (x == 0)  => { [x, 2] ** x :-> h ** (x + 1) :-> xnxt ** sll_c(h) ** [y, 2] ** func sum(x, y) ** (y + 1) :-> ynxt ** map_sum(xnxt, ynxt) }
+|  not (x == 0)  => {
+    [x, 2] ** x :-> h ** (x + 1) :-> xnxt ** sll_c(h) **
+    [y, 2] ** func sum(x, y) ** (y + 1) :-> ynxt
+    ** map_sum(xnxt, ynxt) }
 }
 ```
 
@@ -620,7 +668,11 @@ sum (Cons head tail) := head + (sum tail);
 ```
 predicate sum__Int__ro_Sll(loc __p_x0, int __r) {
 | (__p_x0 == 0) => { __r == 0 ; emp }
-| (not (__p_x0 == 0)) => { __r == (head + __p_1) && __temp_0 == __p_1 ; __p_x0 :-> head ** (__p_x0+1) :-> tail ** [__p_x0,2] ** sum__Int__ro_Sll(tail, __temp_0) }
+| (not (__p_x0 == 0)) => {
+    __r == (head + __p_1) && __temp_0 == __p_1
+      ;
+    __p_x0 :-> head ** (__p_x0+1) :-> tail ** [__p_x0,2] **
+    sum__Int__ro_Sll(tail, __temp_0) }
 }
 ```
 
