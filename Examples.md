@@ -440,6 +440,51 @@ predicate maximum(loc x, int ret) {
 }
 ```
 
+## :x: :eight_pointed_black_star: `scanr`
+
+*fun-SuSLik implementation*
+
+```
+%generate scanr[Int, Sll[readonly]] Sll
+
+scanr : Int -> List -> List;
+scanr z (Nil) := Cons z (Nil);
+scanr z (Cons x xs) :=
+  let xs2 := scanr z xs
+  in
+  let x2 := instantiate [Int, Int] Int f x (instantiate [Sll[mutable]] Int head xs2)
+  in
+  Cons x2 xs2;
+```
+
+*Generated SuSLik*
+
+```
+predicate scanr__rw_Sll__Int__ro_Sll(int __p_0, loc __p_x1, loc __r_x) {
+| (__p_x1 == 0) => { __r_x :-> __p_0 ** (__r_x+1) :-> 0 ** [__r_x,2] }
+| (not (__p_x1 == 0)) => {
+    xs2 == __p_x3 && x2 == __p_7
+      ;
+    __p_x1 :-> x ** (__p_x1+1) :-> xs ** [__p_x1,2] **
+    scanr__rw_Sll__Int__ro_Sll(__p_0, xs, __p_x3) **
+    func f__Int__Int__Int(x, __p_8, __p_7) **
+    func head__Int__rw_Sll(__p_x3, __p_8) **
+    __r_x :-> x2 ** (__r_x+1) :-> __p_x3 ** [__r_x,2] }
+}
+```
+
+*Reference SuSLik (specifically uses `(+)` instead of `f`)*
+
+```
+predicate scanr_sum(int init, int tmp, loc x, loc ret){
+|  x == 0 => {init == tmp ; [ret, 2] **  ret :-> init ** ret + 1 :-> 0}
+|  not (x == 0) => { tmp == v + tmp0;
+    [x, 2] ** x :-> v ** (x + 1) :-> xnxt **
+    [ret, 2] ** ret :-> tmp ** ret + 1 :-> retnxt ** scanr_sum(init, tmp0, xnxt, retnxt)
+}
+}
+```
+
 ## :x: `self_append`
 
 *fun-SuSLik implementation*
