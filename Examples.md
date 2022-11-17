@@ -1,6 +1,6 @@
 # Examples
 
-:eight_pointed_black_star: = Needs support for high-order functions
+✴️  = Needs support for high-order functions
 
 | Name | Status
 | --- | --- |
@@ -28,11 +28,11 @@
 
 # Working examples demonstrating various language features
 
-- `let` binding: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-maximum)
-- `if-then-else`: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-maximum)
-- Guards: [`filter`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-filter)
-- `Ptr` types and `addr`: [`fold`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-eight_pointed_black_star-fold)
-- `instantiate`: [`map_sum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#white_check_mark-map_sum)
+- `let` binding: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-maximum)
+- `if-then-else`: [`maximum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-maximum)
+- Guards: [`filter`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-filter)
+- `Ptr` types and `addr`: [`fold`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-fold)
+- `instantiate`: [`map_sum`](https://github.com/roboguy13/fun-suslik/wiki/Examples#-map_sum)
 
 # Type definitions and layout definitions
 
@@ -100,7 +100,7 @@ predicate cons(int v, loc x, loc ret) {
 }
 ```
 
-## :question: `car`
+## ❓ `car`
 
 *fun-SuSLik implementation*
 
@@ -122,7 +122,7 @@ predicate car__Int__ro_Sll(loc __p_x0, int __r) {
 }
 ```
 
-## :white_check_mark: `singleton`
+## ✅ `singleton`
 
 *fun-SuSLik implementation*
 
@@ -149,7 +149,7 @@ predicate singleton_list(int n, loc x) {
 }
 ```
 
-##  :white_check_mark: :eight_pointed_black_star: `fold`
+##  ✅ ✴️ `fold`
 
 *fun-SuSLik implementation*
 
@@ -187,7 +187,7 @@ predicate fold_sll(int init, loc x, loc ret){
 }
 ```
 
-## :white_check_mark: :eight_pointed_black_star: `map`
+## ✅ ✴️  `map`
 
 *fun-SuSLik implementation*
 
@@ -223,7 +223,7 @@ predicate sll_map(loc x, loc y) {
 }
 ```
 
-## :white_check_mark: `filter`
+## ✅  `filter`
 
 *fun-SuSLik implementation*
 
@@ -265,7 +265,7 @@ predicate filter_base2(loc x, loc y){
 }
 ```
 
-## :white_check_mark: `snoc`
+## ✅  `snoc`
 
 *fun-SuSLik implementation*
 
@@ -289,7 +289,7 @@ predicate snoc__rw_Sll__ro_Sll__Int(loc __p_x0, int __p_1, loc __r_x) {
 }
 ```
 
-## :x: `reverse`
+## ❌  `reverse`
 
 *fun-SuSLik implementation*
 
@@ -334,7 +334,7 @@ predicate tail(loc x, int v, loc ret){
 }
 ```
 
-## :white_check_mark: :question: `append`
+## ✅ ❓  `append`
 
 *fun-SuSLik implementation*
 
@@ -373,7 +373,7 @@ predicate append(loc x1, loc x2, loc ret){
 }
 ```
 
-## :x: `zip`
+## ❌  `zip`
 
 *fun-SuSLik implementation*
 
@@ -400,7 +400,7 @@ predicate zip__rw_ZippedLayout__ro_Sll__ro_Sll(loc __p_x0, loc __p_x1, loc __r_x
 }
 ```
 
-## :white_check_mark: :eight_pointed_black_star: `zipWith`
+## ✅  ✴️  `zipWith`
 
 *fun-SuSLik implementation*
 
@@ -447,7 +447,7 @@ predicate zip_withf(loc x, loc y, loc r) {
 }
 ```
 
-# :white_check_mark: `maximum`
+# ✅  `maximum`
 
 *fun-SuSLik implementation*
 
@@ -490,7 +490,7 @@ predicate maximum(loc x, int ret) {
 }
 ```
 
-## :x: :eight_pointed_black_star: `scanr`
+## ❌  ✴️  `scanr`
 
 *fun-SuSLik implementation*
 
@@ -535,7 +535,7 @@ predicate scanr_sum(int init, int tmp, loc x, loc ret){
 }
 ```
 
-## :x: `self_append`
+## ❌  `self_append`
 
 *fun-SuSLik implementation*
 
@@ -555,7 +555,7 @@ predicate selfAppend__rw_Sll__ro_Sll(loc __p_x0, loc __r_x) {
 }
 ```
 
-## :x: `take`
+## ❌  `take`
 
 *fun-SuSLik implementation*
 
@@ -605,7 +605,7 @@ predicate take_helper(loc x, loc helper, int ret){
 }
 ```
 
-## :x: `replicate`
+## ❌  `replicate`
 
 *fun-SuSLik implementation*
 
@@ -642,7 +642,7 @@ predicate replicate_helper(int n, loc helper, loc ret){
 }
 ```
 
-## :x: :eight_pointed_black_star: `fold_map`
+## ❌  ✴️  `fold_map`
 
 *fun-SuSLik implementation*
 
@@ -670,11 +670,11 @@ predicate foldMap__Int__Int__rw_Sll(int __p_0, loc __p_x1, int __r) {
 }
 ```
 
-## :x: `subseqs`
+## ❌  `subseqs`
 
 Currently unimplemented. A good implementation will require higher-order functions, which are currently unimplemented in the translation.
 
-## :white_check_mark: `map_sum`
+## ✅  `map_sum`
 
 *fun-SuSLik implementation*
 
@@ -713,7 +713,7 @@ predicate map_sum(loc x, loc y) {
 }
 ```
 
-## :white_check_mark: `left_list`
+## ✅  `left_list`
 
 *fun-SuSLik implementation*
 
@@ -749,7 +749,7 @@ predicate left_tree(loc x, loc y){
 }
 ```
 
-## :white_check_mark: `sum`
+## ✅  `sum`
 
 *fun-SuSLik implementation*
 
