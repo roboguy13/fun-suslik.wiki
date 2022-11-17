@@ -334,6 +334,41 @@ predicate tail(loc x, int v, loc ret){
 }
 ```
 
+## :white_check_mark: :question: `append`
+
+*fun-SuSLik implementation*
+
+```
+%generate append [Sll[readonly], Sll[readonly]] Sll
+
+append : List -> List -> List;
+append (Nil) ys := ys;
+append (Cons x xs) ys := instantiate [Ptr Int, Sll[mutable]] Sll cons (addr x) (append xs ys);
+```
+
+*Generated SuSLik*
+
+```
+predicate append__rw_Sll__ro_Sll__ro_Sll(loc __p_x0, loc __p_x1, loc __r_x) {
+| (__p_x0 == 0) => { emp }
+| (not (__p_x0 == 0)) => { __p_x0 :-> x ** (__p_x0+1) :-> xs ** [__p_x0,2] ** func cons__rw_Sll__Ptr_Int__rw_Sll(__p_x0, __p_x2, __r_x) ** append__rw_Sll__ro_Sll__ro_Sll(xs, __p_x1, __p_x2) ** temploc __p_x2 }
+}
+```
+
+*Reference SuSLik*
+
+```
+predicate append(loc x1, loc x2, loc ret){
+| x1 == 0 => {sll_c(x2) ** func sll_copy(x2, ret)}
+| not (x1 == 0) => {
+    [x1, 2] ** x1 :-> v ** x1 + 1 :-> x1nxt **
+    temploc t ** append(x1nxt, x2, t) **
+    func cons(x1, t, ret)
+    
+}
+}
+```
+
 ## :x: `zip`
 
 *fun-SuSLik implementation*
