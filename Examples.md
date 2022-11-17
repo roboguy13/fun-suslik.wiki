@@ -556,7 +556,10 @@ predicate replicate_helper(int n, loc helper, loc ret){
 
 foldMap : Int -> List -> Int;
 foldMap z (Nil) := z;
-foldMap z (Cons x xs) := instantiate [Int, Sll[mutable]] Int fold_List z (instantiate [Sll[readonly]] Sll map (lower Sll[readonly] (Cons x xs)));
+foldMap z (Cons x xs) :=
+  instantiate [Int, Sll[mutable]] Int fold_List
+     z
+     (instantiate [Sll[readonly]] Sll map (lower Sll[readonly] (Cons x xs)));
 ```
 
 *Generated SuSLik*
