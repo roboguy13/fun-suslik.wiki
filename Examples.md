@@ -12,7 +12,7 @@
 | filter | :white_check_mark:
 | snoc | :white_check_mark:
 | reverse | :x:
-| append | :x:
+| append | :white_check_mark:
 | zip | :x:
 | zipWith | :white_check_mark: :eight_pointed_black_star:
 | maximum | :white_check_mark:
